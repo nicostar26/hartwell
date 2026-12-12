@@ -1,0 +1,101 @@
+@use '../breakpoints';
+
+.services-section .section-heading {
+  margin-bottom: 20px;
+}
+
+.services-section :deep(.eyebrow) {
+  justify-content: center;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.services-actions {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.service-card {
+  height: clamp(120px, 14vw, 172px);
+  border-radius: 6px;
+  overflow: hidden;
+  color: white;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  isolation: isolate;
+  background: var(--navy);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--card-image) center/cover;
+  transition: transform .4s;
+}
+
+.service-card:hover::before {
+  transform: scale(1.06);
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 25% 0 0;
+  background: linear-gradient(0deg, #032934f2, transparent);
+}
+
+.service-icon {
+  font-size: 27px;
+  margin-right: 10px;
+  line-height: 1;
+}
+
+.service-title {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.service-arrow {
+  font-size: 24px;
+  margin-left: auto;
+  align-self: flex-end;
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .services-section .section-heading {
+    margin-bottom: 15px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .service-card {
+    height: 130px;
+    padding: 9px;
+  }
+
+  .service-icon {
+    font-size: 22px;
+    margin-right: 4px;
+  }
+
+  .service-title {
+    font-size: .9375rem;
+  }
+
+  .service-arrow {
+    font-size: 19px;
+  }
+}

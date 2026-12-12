@@ -1,0 +1,49 @@
+@use '../breakpoints';
+@use '../headings';
+
+.story-copy h2 {
+  @include headings.section-title;
+}
+
+.story-section {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  min-height: 230px;
+  background: #f2eee7;
+}
+
+.story-image {
+  min-height: 220px;
+  background: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1500&q=85') center 52%/cover;
+}
+
+.story-copy {
+  align-self: center;
+  padding: 38px clamp(35px, 5vw, 68px);
+  max-width: 630px;
+}
+
+.story-copy h2 {
+  margin-bottom: 9px;
+}
+
+.story-copy > p:not(.eyebrow) {
+  margin-bottom: 20px;
+  max-width: 510px;
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .story-section {
+    grid-template-columns: 1fr;
+  }
+
+  .story-image {
+    min-height: 210px;
+  }
+
+  .story-copy {
+    padding: 24px 21px 27px;
+  }
+
+
+}

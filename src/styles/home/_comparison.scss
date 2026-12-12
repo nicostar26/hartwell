@@ -1,0 +1,163 @@
+@use '../breakpoints';
+@use '../headings';
+
+.before-copy h2 {
+  @include headings.section-title;
+}
+
+.before-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 35px;
+  padding-top: 18px;
+  padding-bottom: 20px;
+}
+
+.before-copy {
+  padding-left: 2px;
+}
+
+.before-copy h2 {
+  font-style: italic;
+}
+
+.before-copy > p:not(.eyebrow) {
+  max-width: 42ch;
+  margin-bottom: 18px;
+}
+
+.comparison {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 210px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px #24383b18;
+}
+
+.comparison:focus-within {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.comparison-image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.comparison-image img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  // The source stacks two equal panels. Each layer shows one half.
+  height: 200%;
+  object-fit: cover;
+}
+
+.comparison-after img {
+  bottom: 0;
+}
+
+.comparison-before {
+  z-index: 1;
+}
+
+.comparison-before img {
+  top: 0;
+}
+
+.compare-label {
+  position: absolute;
+  z-index: 2;
+  bottom: 13px;
+  padding: 6px 12px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 3px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.label-before {
+  left: 13px;
+}
+
+.label-after {
+  right: 13px;
+  background: var(--orange);
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 2px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+.compare-handle > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--navy);
+  width: 23px;
+  height: 25px;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px #0003;
+}
+
+.compare-handle > span:first-child {
+  left: -23px;
+  border-radius: 20px 0 0 20px;
+}
+
+.compare-handle > span:last-child {
+  right: -23px;
+  border-radius: 0 20px 20px 0;
+}
+
+.compare-range {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+@media (max-width: breakpoints.$tablet) {
+  .before-after {
+    gap: 22px;
+  }
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .before-after {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-top: 25px;
+    padding-bottom: 24px;
+  }
+
+  .before-copy > p:not(.eyebrow) {
+    max-width: 450px;
+  }
+
+  .comparison {
+    min-height: 140px;
+  }
+}

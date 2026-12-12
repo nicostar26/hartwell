@@ -1,0 +1,50 @@
+@use '../breakpoints';
+
+.projects-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+}
+
+.project-description {
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+.project-images {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f2eee7;
+}
+
+@media (max-width: breakpoints.$tablet) {
+  .project-images {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .projects-section {
+    gap: 18px;
+  }
+
+  .project-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

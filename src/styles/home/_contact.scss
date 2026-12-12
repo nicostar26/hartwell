@@ -1,0 +1,102 @@
+@use '../breakpoints';
+
+.contact-card {
+  color: white;
+  padding: clamp(20px, 4vw, 40px);
+  background: linear-gradient(135deg, #0a3541, #062933);
+  border-radius: 8px;
+  box-shadow: 0 9px 24px #102f351c;
+}
+
+.contact-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f2eee7;
+}
+
+.contact-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact-card :deep(.section-heading h2) {
+  margin-bottom: 8px;
+}
+
+.contact-card :deep(.eyebrow) {
+  color: #ed8a31;
+}
+
+.contact-card > p {
+  margin-bottom: 18px;
+  color: #e9eeec;
+}
+
+.contact-card form {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-card label {
+  display: grid;
+  gap: 4px;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: #f5f3ef;
+}
+
+.contact-card input,
+.contact-card select,
+.contact-card textarea {
+  width: 100%;
+  color: #1d3036;
+  background: #f8f7f3;
+  border: 1px solid #d6d9d7;
+  border-radius: 3px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.contact-card input:focus,
+.contact-card select:focus,
+.contact-card textarea:focus {
+  box-shadow: 0 0 0 2px #e88a3b;
+  border-color: transparent;
+}
+
+.contact-card textarea {
+  resize: vertical;
+  min-height: 56px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.contact-card .button {
+  justify-self: start;
+}
+
+.form-success {
+  color: #b7e3c0;
+  margin: 1px 0 0;
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .contact-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

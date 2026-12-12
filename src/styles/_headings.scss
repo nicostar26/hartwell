@@ -1,0 +1,31 @@
+@mixin eyebrow {
+  .eyebrow {
+    margin: 0 0 9px;
+    color: var(--orange);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: .045em;
+    font-size: .8125rem;
+  }
+
+  .eyebrow-line {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .eyebrow-line::after {
+    content: '';
+    width: 55px;
+    height: 1px;
+    background: currentColor;
+    opacity: .8;
+  }
+}
+
+@mixin section-title {
+  font-size: clamp(2rem, 3.2vw, 2.625rem);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin: 0 0 12px;
+}

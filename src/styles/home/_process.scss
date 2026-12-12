@@ -1,0 +1,147 @@
+@use '../breakpoints';
+
+.process-section {
+  min-height: 142px;
+  background: linear-gradient(105deg, #0c3742, #092b36);
+  color: white;
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, .8fr) minmax(0, 2.4fr);
+  align-items: center;
+  padding: 24px clamp(24px, 4vw, 64px);
+  gap: 24px;
+  overflow: hidden;
+}
+
+.process-photo {
+  min-height: 142px;
+  align-self: stretch;
+  margin-block: -24px;
+  background: linear-gradient(90deg, transparent, #082f3b2b), url('https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=85') center/cover;
+  clip-path: polygon(0 0,100% 0,83% 100%,0 100%);
+}
+
+.process-intro {
+  border-right: 1px solid #ffffff4d;
+  padding: 4px 22px 4px 0;
+}
+
+.process-intro .eyebrow {
+  color: #ed8a31;
+}
+
+.process-intro h2 {
+  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.process-intro h2 em {
+  color: #fff;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.process-step {
+  position: relative;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.step-icon {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 7px;
+  width: 34px;
+  height: 34px;
+  color: var(--navy);
+  background: #f4f0e9;
+  border-radius: 50%;
+  font-size: 19px;
+}
+
+.process-step h3 {
+  margin: 0 0 5px;
+  font-size: 1.125rem;
+}
+
+.process-step h3 span {
+  color: #e5852c;
+}
+
+.process-step p {
+  line-height: 1.4;
+  margin: 0 auto;
+  max-width: 20ch;
+}
+
+.step-chevron {
+  position: absolute;
+  right: -15px;
+  top: 35px;
+  color: #e9852d;
+  font-size: 25px;
+}
+
+@media (max-width: breakpoints.$tablet) {
+  .process-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .process-photo {
+    margin: 0;
+  }
+
+  .process-intro {
+    border: 0;
+  }
+
+  .process-steps {
+    grid-column: 1 / -1;
+  }
+
+  .step-chevron {
+    right: -11px;
+  }
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .process-section {
+    grid-template-columns: 1fr;
+    padding: 0 18px 20px;
+    gap: 0;
+  }
+
+  .process-photo {
+    min-height: 135px;
+    margin: 0 -18px 16px;
+    clip-path: none;
+    background-position: center 50%;
+  }
+
+  .process-intro {
+    padding: 0;
+    margin-bottom: 18px;
+  }
+
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .process-step {
+    padding: 0 3px;
+  }
+
+  .step-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .step-chevron {
+    display: none;
+  }
+}
